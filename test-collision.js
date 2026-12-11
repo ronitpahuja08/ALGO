@@ -29,4 +29,10 @@ assert.deepEqual(translateRectangle(a,{x:3,y:-2}),{x:3,y:-2,width:10,height:10})
 assert.equal(translateRectangle(a,{x:Infinity,y:0}),null);
 assert.deepEqual(clampRectangle({x:20,y:-20,width:4,height:4},{x:0,y:0,width:10,height:10}),{x:3,y:-3,width:4,height:4});
 assert.equal(clampRectangle({x:0,y:0,width:12,height:4},{x:0,y:0,width:10,height:10}),null);
-console.log('28 collision geometry checks passed');
+const inner = {x:0,y:0,width:2,height:2};
+const outer = {x:0,y:0,width:10,height:10};
+const separation = minimumTranslationVector(inner, outer);
+assert.deepEqual(separation, {x:-6,y:0});
+assert.equal(rectanglesOverlap(translateRectangle(inner, separation), outer), false);
+assert.equal(rectanglesOverlap(translateRectangle(outer, minimumTranslationVector(outer, inner)), inner), false);
+console.log('31 collision geometry checks passed');

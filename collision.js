@@ -45,12 +45,16 @@
       point.y >= edges.top && point.y <= edges.bottom;
   }
   function minimumTranslationVector(a, b) {
-    const overlap = intersectionRectangle(a, b);
-    if (!overlap) return null;
-    if (overlap.width <= overlap.height) {
-      return { x: a.x <= b.x ? -overlap.width : overlap.width, y: 0 };
-    }
-    return { x: 0, y: a.y <= b.y ? -overlap.height : overlap.height };
+    if (!rectanglesOverlap(a, b)) return null;
+    const first = rectangleEdges(a);
+    const second = rectangleEdges(b);
+    const left = second.left - first.right;
+    const right = second.right - first.left;
+    const up = second.top - first.bottom;
+    const down = second.bottom - first.top;
+    const x = Math.abs(left) <= Math.abs(right) ? left : right;
+    const y = Math.abs(up) <= Math.abs(down) ? up : down;
+    return Math.abs(x) <= Math.abs(y) ? { x, y: 0 } : { x: 0, y };
   }
   function overlapArea(a, b) {
     const overlap = intersectionRectangle(a, b);
