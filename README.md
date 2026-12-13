@@ -23,6 +23,10 @@ the visualizer's overlap area consistent with its collision state.
 - `containsPoint(rectangle, point)` includes rectangle edges.
 - `minimumTranslationVector(a, b)` gives the smallest axis-aligned move needed
   to separate the first rectangle from the second.
+- `translateRectangle(rectangle, delta)` returns a translated copy, or `null`
+  for an invalid rectangle or non-finite delta.
+- `clampRectangle(rectangle, bounds)` moves a rectangle inside the bounds and
+  returns `null` when it cannot fit or either rectangle is invalid.
 
 ## Run
 Open \`index.html\` or serve with \`python -m http.server 8000\`.
